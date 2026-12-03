@@ -1,0 +1,1395 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1c31bc34-e66b-4c08-8436-0814c1f5bec3",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_experience_level"
+      ],
+      "writes": [
+        "s|enum|public.job_experience_level",
+        "n|enum|public.job_experience_level",
+        "e|enum|public.job_experience_level",
+        "n|type|public.job_experience_level"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_listing_status"
+      ],
+      "writes": [
+        "s|enum|public.job_listing_status",
+        "n|enum|public.job_listing_status",
+        "e|enum|public.job_listing_status",
+        "n|type|public.job_listing_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_listing_type"
+      ],
+      "writes": [
+        "s|enum|public.job_listing_type",
+        "n|enum|public.job_listing_type",
+        "e|enum|public.job_listing_type",
+        "n|type|public.job_listing_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_location_requirement"
+      ],
+      "writes": [
+        "s|enum|public.job_location_requirement",
+        "n|enum|public.job_location_requirement",
+        "e|enum|public.job_location_requirement",
+        "n|type|public.job_location_requirement"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_listing_wage_interval"
+      ],
+      "writes": [
+        "s|enum|public.job_listing_wage_interval",
+        "n|enum|public.job_listing_wage_interval",
+        "e|enum|public.job_listing_wage_interval",
+        "n|type|public.job_listing_wage_interval"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "job_listing_application_status"
+      ],
+      "writes": [
+        "s|enum|public.job_listing_application_status",
+        "n|enum|public.job_listing_application_status",
+        "e|enum|public.job_listing_application_status",
+        "n|type|public.job_listing_application_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_user_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_listings"
+      ],
+      "writes": [
+        "s|tbl|public.job_listings",
+        "n|tbl|public.job_listings",
+        "e|tbl|public.job_listings",
+        "n|rel|public.job_listings",
+        "n|type|public.job_listings",
+        "n|rel|public.job_listings_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.job_listing_wage_interval",
+        "n|enum|public.job_location_requirement",
+        "n|enum|public.job_experience_level",
+        "n|enum|public.job_listing_status",
+        "n|enum|public.job_listing_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_listing_application"
+      ],
+      "writes": [
+        "s|tbl|public.job_listing_application",
+        "n|tbl|public.job_listing_application",
+        "e|tbl|public.job_listing_application",
+        "n|rel|public.job_listing_application",
+        "n|type|public.job_listing_application",
+        "n|rel|public.job_listing_application_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.job_listing_application_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "organizations"
+      ],
+      "writes": [
+        "s|tbl|public.organizations",
+        "n|tbl|public.organizations",
+        "e|tbl|public.organizations",
+        "n|rel|public.organizations",
+        "n|type|public.organizations",
+        "n|rel|public.organizations_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "organization_user_settings"
+      ],
+      "writes": [
+        "s|tbl|public.organization_user_settings",
+        "n|tbl|public.organization_user_settings",
+        "e|tbl|public.organization_user_settings",
+        "n|rel|public.organization_user_settings",
+        "n|type|public.organization_user_settings",
+        "n|rel|public.organization_user_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_notification_settings"
+      ],
+      "writes": [
+        "s|tbl|public.user_notification_settings",
+        "n|tbl|public.user_notification_settings",
+        "e|tbl|public.user_notification_settings",
+        "n|rel|public.user_notification_settings",
+        "n|type|public.user_notification_settings",
+        "n|rel|public.user_notification_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_resume"
+      ],
+      "writes": [
+        "s|tbl|public.user_resume",
+        "n|tbl|public.user_resume",
+        "e|tbl|public.user_resume",
+        "n|rel|public.user_resume",
+        "n|type|public.user_resume",
+        "n|rel|public.user_resume_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_listings"
+      ],
+      "writes": [
+        "s|fk|public.job_listings.job_listings_organization_id_organizations_pk_organization_fkey",
+        "n|fk|public.job_listings.job_listings_organization_id_organizations_pk_organization_fkey",
+        "e|fk|public.job_listings.job_listings_organization_id_organizations_pk_organization_fkey",
+        "n|con|public.job_listings.job_listings_organization_id_organizations_pk_organization_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_listings",
+        "n|sch|public",
+        "n|tbl|public.organizations",
+        "n|sch|public",
+        "n|col|public.job_listings.organization_id",
+        "n|col|public.organizations.pk_organization",
+        "e|uniqueness|public.organizations.pk_organization"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_listing_application"
+      ],
+      "writes": [
+        "s|fk|public.job_listing_application.job_listing_application_applicant_id_users_pk_user_fkey",
+        "n|fk|public.job_listing_application.job_listing_application_applicant_id_users_pk_user_fkey",
+        "e|fk|public.job_listing_application.job_listing_application_applicant_id_users_pk_user_fkey",
+        "n|con|public.job_listing_application.job_listing_application_applicant_id_users_pk_user_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_listing_application",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.job_listing_application.applicant_id",
+        "n|col|public.users.pk_user",
+        "e|uniqueness|public.users.pk_user"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "job_listing_application"
+      ],
+      "writes": [
+        "s|fk|public.job_listing_application.job_listing_application_AwI3jt15pZcP_fkey",
+        "n|fk|public.job_listing_application.job_listing_application_AwI3jt15pZcP_fkey",
+        "e|fk|public.job_listing_application.job_listing_application_AwI3jt15pZcP_fkey",
+        "n|con|public.job_listing_application.job_listing_application_AwI3jt15pZcP_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.job_listing_application",
+        "n|sch|public",
+        "n|tbl|public.job_listings",
+        "n|sch|public",
+        "n|col|public.job_listing_application.job_listing_id",
+        "n|col|public.job_listings.pk_job_listing",
+        "e|uniqueness|public.job_listings.pk_job_listing"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "organization_user_settings"
+      ],
+      "writes": [
+        "s|fk|public.organization_user_settings.organization_user_settings_user_id_users_pk_user_fkey",
+        "n|fk|public.organization_user_settings.organization_user_settings_user_id_users_pk_user_fkey",
+        "e|fk|public.organization_user_settings.organization_user_settings_user_id_users_pk_user_fkey",
+        "n|con|public.organization_user_settings.organization_user_settings_user_id_users_pk_user_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.organization_user_settings",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.organization_user_settings.user_id",
+        "n|col|public.users.pk_user",
+        "e|uniqueness|public.users.pk_user"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "organization_user_settings"
+      ],
+      "writes": [
+        "s|fk|public.organization_user_settings.organization_user_settings_xQgjGV3qk7jI_fkey",
+        "n|fk|public.organization_user_settings.organization_user_settings_xQgjGV3qk7jI_fkey",
+        "e|fk|public.organization_user_settings.organization_user_settings_xQgjGV3qk7jI_fkey",
+        "n|con|public.organization_user_settings.organization_user_settings_xQgjGV3qk7jI_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.organization_user_settings",
+        "n|sch|public",
+        "n|tbl|public.organizations",
+        "n|sch|public",
+        "n|col|public.organization_user_settings.organization_id",
+        "n|col|public.organizations.pk_organization",
+        "e|uniqueness|public.organizations.pk_organization"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_notification_settings"
+      ],
+      "writes": [
+        "s|fk|public.user_notification_settings.user_notification_settings_user_id_users_pk_user_fkey",
+        "n|fk|public.user_notification_settings.user_notification_settings_user_id_users_pk_user_fkey",
+        "e|fk|public.user_notification_settings.user_notification_settings_user_id_users_pk_user_fkey",
+        "n|con|public.user_notification_settings.user_notification_settings_user_id_users_pk_user_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_notification_settings",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_notification_settings.user_id",
+        "n|col|public.users.pk_user",
+        "e|uniqueness|public.users.pk_user"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_resume"
+      ],
+      "writes": [
+        "s|fk|public.user_resume.user_resume_user_id_users_pk_user_fkey",
+        "n|fk|public.user_resume.user_resume_user_id_users_pk_user_fkey",
+        "e|fk|public.user_resume.user_resume_user_id_users_pk_user_fkey",
+        "n|con|public.user_resume.user_resume_user_id_users_pk_user_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_resume",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_resume.user_id",
+        "n|col|public.users.pk_user",
+        "e|uniqueness|public.users.pk_user"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "job_listings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "job_listing_application",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "organizations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "organization_user_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_notification_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user_resume",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "job_experience_level",
+      "values": [
+        "remote",
+        "in-office",
+        "hybrid"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "job_listing_status",
+      "values": [
+        "draft",
+        "published",
+        "delisted"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "job_listing_type",
+      "values": [
+        "full-time",
+        "part-time",
+        "internship"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "job_location_requirement",
+      "values": [
+        "hourly",
+        "yearly"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "job_listing_wage_interval",
+      "values": [
+        "hourly",
+        "yearly"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "job_listing_application_status",
+      "values": [
+        "applied",
+        "denied",
+        "hired",
+        "interested",
+        "interviewed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "pk_user",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "user_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "user_email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "user_image_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "pk_job_listing",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "organization_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_wage",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_wage_type",
+      "type": "job_listing_wage_interval",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_state_abbreviation",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_city",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_is_featured",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_location_requirement",
+      "type": "job_location_requirement",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_experience_level",
+      "type": "job_experience_level",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_listing_status",
+      "type": "job_listing_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'draft'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_listing_type",
+      "type": "job_listing_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "posted_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "pk_job_listing_application",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "applicant_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_cover_letter",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_rating",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_status",
+      "type": "job_listing_application_status",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'applied'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "pk_organization",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "organization_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "organization_image_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "organization_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "new_application_email_notification",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "minimum_rating",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "ai_prompt",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "new_job_email_notification",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "resume_ai_summary",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "resume_file_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "resume_file_key",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_listings_organization_id_organizations_pk_organization_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "organization_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "organizations",
+      "columnsTo": [
+        "pk_organization"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_applicant_id_users_pk_user_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "applicant_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "pk_user"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_AwI3jt15pZcP_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "job_listing_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "job_listings",
+      "columnsTo": [
+        "pk_job_listing"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "organization_user_settings_user_id_users_pk_user_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "pk_user"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "organization_user_settings_xQgjGV3qk7jI_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "organization_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "organizations",
+      "columnsTo": [
+        "pk_organization"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "user_notification_settings_user_id_users_pk_user_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "pk_user"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "user_resume_user_id_users_pk_user_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "pk_user"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "organization_user_settings",
+      "name": "organization_user_settings_pkey",
+      "columns": [
+        "user_id",
+        "organization_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "pk_user"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "job_listings",
+      "name": "job_listings_pkey",
+      "columns": [
+        "pk_job_listing"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "job_listing_application",
+      "name": "job_listing_application_pkey",
+      "columns": [
+        "pk_job_listing_application"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "organizations",
+      "name": "organizations_pkey",
+      "columns": [
+        "pk_organization"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_notification_settings",
+      "name": "user_notification_settings_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user_resume",
+      "name": "user_resume_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_user_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "user_email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}
